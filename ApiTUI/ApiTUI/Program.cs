@@ -6,12 +6,13 @@
 // También declara ApiTuiJsonContext para generar la serialización JSON compatible con Native AOT.
 
 using ApiTUI;
+using ApiTUI.Application.Ports;
 using ApiTUI.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using System.Text.Json.Serialization;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.Logging.ClearProviders();
@@ -27,7 +28,7 @@ var lifetime = host.Services.GetRequiredService<IHostApplicationLifetime>();
 
 try
 {
-    await host.Services.GetRequiredService<ApiTuiApp>().RunAsync(lifetime.ApplicationStopping);
+    await host.Services.GetRequiredService<IApiTuiApp>().RunAsync(lifetime.ApplicationStopping);
 }
 catch (OperationCanceledException) when (lifetime.ApplicationStopping.IsCancellationRequested)
 {
