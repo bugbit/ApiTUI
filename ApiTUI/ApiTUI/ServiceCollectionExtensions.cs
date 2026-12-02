@@ -10,9 +10,9 @@ namespace ApiTUI;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddApiTui(this IServiceCollection services, string? language = null)
+    public static IServiceCollection AddApiTui(this IServiceCollection services, string? language = null, bool demo = false)
     {
-        return services
+        services
             .AddSingleton(new Messages(language))
             .AddSingleton<IIdGenerator, GuidIdGenerator>()
             .AddSingleton(TimeProvider.System)
@@ -29,7 +29,11 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IApiEnvironmentWriter>(provider => provider.GetRequiredService<InMemoryApiStore>())
             .AddSingleton<IApiCollectionWriter>(provider => provider.GetRequiredService<InMemoryApiStore>())
             .AddSingleton<IApiFolderWriter>(provider => provider.GetRequiredService<InMemoryApiStore>())
-            .AddSingleton<SendApiRequestUseCase>()
-            .AddSingleton<IApiTuiApp, ApiTuiApp>();
+            .AddSingleton<IApiWorkspaceReader>(provider => provider.GetRequiredService<InMemoryApiStore>())
+            .AddSingleton<IApiRequestWriter>(provider => provider.GetRequiredService<InMemoryApiStore>())
+            .AddSingleton<DemoWorkspaceSeeder>()
+            .AddSingleton<SendApiRequestUseCase>();
+
+        return demo ? services.AddSingleton<IApiTuiApp, SendApiRequestConsoleDemo>() : services.AddSingleton<IApiTuiApp, ApiTuiApp>();
     }
 }

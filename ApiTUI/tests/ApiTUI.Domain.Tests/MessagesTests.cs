@@ -53,7 +53,9 @@ public sealed class MessagesTests
             ApplicationErrorCodes.VarOutPathNotFound, ApplicationErrorCodes.VarOutValueNotScalar,
             ApplicationErrorCodes.VarOutPlaceholderNotSupported, ApplicationErrorCodes.VarOutTargetNotFound,
             UiMessageKeys.Request, UiMessageKeys.ResponseStatus, UiMessageKeys.ResponseDuration,
-            UiMessageKeys.RequestFailed,
+            UiMessageKeys.RequestFailed, UiMessageKeys.HeaderLineInvalid, UiMessageKeys.VarOutLineInvalid,
+            UiMessageKeys.EditorEscapeInvalid, UiMessageKeys.UnexpectedError, UiMessageKeys.ShortcutHelp, UiMessageKeys.QuitShortcut,
+            UiMessageKeys.Milliseconds, UiMessageKeys.Bytes, UiMessageKeys.Kilobytes, UiMessageKeys.Megabytes,
         ];
 
         foreach (var (code, template) in spanish)

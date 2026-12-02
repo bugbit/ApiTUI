@@ -156,4 +156,118 @@
   <data name="Ui.VarOutFailed" xml:space="preserve">
     <value>Error al extraer {0}: {1}</value>
   </data>
+  <data name="Ui.Collections" xml:space="preserve">
+    <value>Colecciones</value>
+  </data>
+  <data name="Ui.Environment" xml:space="preserve">
+    <value>Entorno</value>
+  </data>
+  <data name="Ui.NoEnvironment" xml:space="preserve">
+    <value>Sin entorno</value>
+  </data>
+  <data name="Ui.RequestPanel" xml:space="preserve">
+    <value>Petición</value>
+  </data>
+  <data name="Ui.ResponsePanel" xml:space="preserve">
+    <value>Respuesta</value>
+  </data>
+  <data name="Ui.HeadersTab" xml:space="preserve">
+    <value>Cabeceras</value>
+  </data>
+  <data name="Ui.BodyTab" xml:space="preserve">
+    <value>Cuerpo</value>
+  </data>
+  <data name="Ui.VarsTab" xml:space="preserve">
+    <value>Variables de salida</value>
+  </data>
+  <data name="Ui.Send" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Ui.Sending" xml:space="preserve">
+    <value>Enviando…</value>
+  </data>
+  <data name="Ui.Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Ui.Quit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="Ui.FileMenu" xml:space="preserve">
+    <value>_Archivo</value>
+  </data>
+  <data name="Ui.RequestMenu" xml:space="preserve">
+    <value>_Petición</value>
+  </data>
+  <data name="Ui.HelpMenu" xml:space="preserve">
+    <value>_Ayuda</value>
+  </data>
+  <data name="Ui.Shortcuts" xml:space="preserve">
+    <value>Atajos</value>
+  </data>
+  <data name="Ui.ShortcutHelp" xml:space="preserve">
+    <value>F5 Enviar · F6 Cancelar · F2 Colecciones · {0} Salir</value>
+  </data>
+  <data name="Ui.HeaderHelp" xml:space="preserve">
+    <value>// deshabilita · \n salto de línea · Nombre: valor</value>
+  </data>
+  <data name="Ui.VarsHelp" xml:space="preserve">
+    <value>// deshabilita · \n salto de línea · nombre = plantilla</value>
+  </data>
+  <data name="Ui.NullHelp" xml:space="preserve">
+    <value>Sin espacio final: nulo. Con un espacio final: vacío.</value>
+  </data>
+  <data name="Ui.HeaderLineInvalid" xml:space="preserve">
+    <value>Cabecera inválida en la línea {0}.</value>
+  </data>
+  <data name="Ui.VarOutLineInvalid" xml:space="preserve">
+    <value>Variable de salida inválida en la línea {0}.</value>
+  </data>
+  <data name="Ui.EditorEscapeInvalid" xml:space="preserve">
+    <value>Escape inválido en la línea {0}.</value>
+  </data>
+  <data name="Ui.RequestCancelled" xml:space="preserve">
+    <value>Petición cancelada</value>
+  </data>
+  <data name="Ui.UnexpectedError" xml:space="preserve">
+    <value>Error inesperado: {0}</value>
+  </data>
+  <data name="Ui.Milliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="Ui.Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="Ui.Kilobytes" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Ui.Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Ui.Truncated" xml:space="preserve">
+    <value>[Respuesta truncada]</value>
+  </data>
+  <data name="Ui.Method" xml:space="preserve">
+    <value>Método</value>
+  </data>
+  <data name="Ui.Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Ui.ErrorTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Ui.Ok" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="Ui.UnsentChanges" xml:space="preserve">
+    <value>Hay cambios sin enviar. ¿Salir?</value>
+  </data>
+  <data name="Ui.Yes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="Ui.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Ui.QuitShortcut" xml:space="preserve">
+    <value>{0} Salir</value>
+  </data>
 </root>

@@ -4,7 +4,7 @@ Cliente HTTP interactivo para terminal, desarrollado en .NET con [Terminal.Gui](
 
 Las colecciones y peticiones se organizarán en una jerarquía de carpetas y se guardarán como ficheros JSON. El proyecto está planteado para publicarse como ejecutable nativo mediante Native AOT y como imagen Docker.
 
-> **Estado del proyecto:** el dominio modela entornos, colecciones con variables, carpetas anidadas con sus propias variables y peticiones con nombres válidos para el sistema de archivos. La consola .NET 11 arranca con Generic Host y hace una prueba de login y consulta de tareas en la TodoApi local con `SendApiRequestUseCase` y el adaptador `HttpClient`. El envío resuelve variables de colección, entorno y carpetas desde un almacén en memoria. La TUI y la persistencia en disco siguen pendientes.
+> **Estado del proyecto:** ApiTUI abre una interfaz de terminal para navegar por colecciones y carpetas, editar y enviar peticiones y consultar las respuestas. El entorno se elige antes del envío. Los datos se guardan en memoria durante la sesión. La persistencia en disco sigue pendiente.
 
 El envío admite cancelación y un límite de 100 segundos que cubre la respuesta completa. Las variables siguen la misma precedencia que [Bruno](https://docs.usebruno.com/variables/overview): la colección aporta los valores por defecto, el entorno seleccionado los sustituye y las carpetas aplican los suyos desde la raíz hasta la carpeta de la petición, que es la que más prioridad tiene. Las variables deshabilitadas se ignoran y un marcador válido sin valor genera un error. Las cabeceras deshabilitadas se ignoran y los valores con CR, LF o NUL se rechazan antes de enviar.
 
@@ -94,7 +94,27 @@ dotnet build ApiTUI/ApiTUI.slnx --configuration Release
 dotnet run --project ApiTUI/ApiTUI
 ```
 
-Antes de ejecutar la consola, arranca TodoApi en otro terminal con `dotnet run --project ApiTUI/samples/TodoApi`. La consola hace `POST /login` en `http://localhost:5080`, guarda `Bearer <token>` en la variable de entorno `token` mediante `VarsOut` y muestra el valor. Después hace `GET /tasks` con `Authorization: {{token}}` y muestra la lista de tareas. Si TodoApi está parada, muestra el error de conexión traducido. Usa `--Language en` para ver la salida en inglés.
+ApiTUI abre la interfaz de terminal por defecto. Para probarla, arranca TodoApi en otro terminal con `dotnet run --project ApiTUI/samples/TodoApi`. Selecciona el entorno `Demo`, elige `Login` y pulsa F5. En `Variables de salida` verás el valor guardado para `token`. Elige `Tasks` y vuelve a pulsar F5 para consultar las tareas con ese token.
+
+```text
+┌ Archivo  Petición  Ayuda ───────────────────────────┐
+│ Entorno: Demo                                       │
+│ Colecciones       │ Petición: [POST] [URL] [Enviar] │
+│ ▾ TodoApi          │ Cabeceras · Cuerpo · Vars Out  │
+│   POST Login      ├────────────────────────────────┤
+│   GET  Tasks      │ Respuesta: 200 OK · 42 ms · 1 KB│
+│                   │ Cuerpo · Cabeceras · Vars Out  │
+└ F5 Enviar · F6 Cancelar · F2 Colecciones · Esc Salir ┘
+```
+
+Usa Tab y Mayús+Tab para cambiar el foco, las flechas para navegar por el árbol y F2 para volver a él. F5 guarda la petición editada y la envía. F6 cancela el envío en curso. Esc cierra la interfaz y pide confirmación si la petición abierta tiene cambios sin enviar.
+
+Las cabeceras usan `Nombre: valor` y las variables de salida, `nombre = plantilla`. Antepón `//`
+para deshabilitar una línea. Tras el separador, omite el espacio para un valor nulo o deja solo un espacio para un valor vacío.
+Usa `\n`, `\r`, `\t`, `\\` y `\uXXXX` para escribir caracteres escapados.
+
+Para ejecutar el flujo de ejemplo sin interfaz interactiva, usa `dotnet run --project ApiTUI/ApiTUI -- --Demo true`.
+Añade `--Language en` para cambiar el idioma de la interfaz o de la demo.
 
 ### Publicar como Native AOT
 
@@ -124,24 +144,14 @@ Cada publicación AOT se compila para su plataforma de destino. El soporte final
 
 ### Ejecutar con Docker
 
-La interfaz necesita un terminal conectado. Por eso, el contenedor debe ejecutarse con `-it`:
+Desde la raíz del repositorio, construye la imagen con el contexto `ApiTUI` y ejecuta el contenedor con `-it` para conectar el teclado y la pantalla:
 
 ```bash
-docker build -t apitui:latest .
-docker run --rm -it \
-  -v "${PWD}/apitui-data:/data" \
-  apitui:latest
+docker build -f ApiTUI/ApiTUI/Dockerfile -t apitui:latest ApiTUI
+docker run --rm -it apitui:latest
 ```
 
-El volumen permite conservar los ficheros JSON aunque se elimine el contenedor. La aplicación deberá configurarse para leer y escribir sus datos en `/data`; la opción concreta para indicar esa ruta se definirá durante la implementación.
-
-En Windows PowerShell, el montaje puede expresarse así:
-
-```powershell
-docker run --rm -it `
-  -v "${PWD}/apitui-data:/data" `
-  apitui:latest
-```
+Los cambios se guardan en memoria y se pierden al cerrar la aplicación.
 
 ## Estructura actual y prevista
 

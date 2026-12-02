@@ -10,7 +10,7 @@ namespace ApiTUI.Domain.Tests;
 
 // Redirige Console.Out: comparte la colección sin paralelismo con los demás tests que tocan estado global.
 [Collection("Language configuration")]
-public sealed class ApiTuiAppTests
+public sealed class SendApiRequestConsoleDemoTests
 {
     [Fact]
     public async Task Run_SuccessfulLogin_SendsTasksWithCapturedToken()
@@ -71,11 +71,11 @@ public sealed class ApiTuiAppTests
 
         var output = await RunAsync(sender, "en");
 
-        Assert.Contains($"Request: POST {ApiTuiApp.LoginUrl}", output);
+        Assert.Contains($"Request: POST {SendApiRequestConsoleDemo.LoginUrl}", output);
         Assert.Contains("Error: ", output);
         Assert.Contains("NameResolutionError", output);
         Assert.DoesNotContain("Status:", output);
-        Assert.DoesNotContain($"Variable {ApiTuiApp.TokenVarName} =", output);
+        Assert.DoesNotContain($"Variable {SendApiRequestConsoleDemo.TokenVarName} =", output);
         Assert.DoesNotContain("/tasks", output);
         Assert.Single(sender.Requests);
     }
@@ -91,7 +91,7 @@ public sealed class ApiTuiAppTests
         var messages = new Messages("en");
         var translatedError = messages.Get(UiMessageKeys.RequestFailed, messages.Format(error));
         var newline = Environment.NewLine;
-        Assert.EndsWith($"Variable token = Bearer abc{newline}Request: GET {ApiTuiApp.TasksUrl}{newline}{translatedError}{newline}", output);
+        Assert.EndsWith($"Variable token = Bearer abc{newline}Request: GET {SendApiRequestConsoleDemo.TasksUrl}{newline}{translatedError}{newline}", output);
     }
 
     [Fact]
@@ -122,11 +122,11 @@ public sealed class ApiTuiAppTests
         return output.ToString();
     }
 
-    private static ApiTuiApp CreateApp(IHttpSender sender, string language)
+    private static SendApiRequestConsoleDemo CreateApp(IHttpSender sender, string language)
     {
         var store = new InMemoryApiStore();
         var useCase = new SendApiRequestUseCase(sender, TimeProvider.System, store, store, store, store, store, store);
-        return new ApiTuiApp(useCase, new GuidIdGenerator(), new Messages(language), store);
+        return new SendApiRequestConsoleDemo(useCase, new DemoWorkspaceSeeder(new GuidIdGenerator(), store), new Messages(language), store);
     }
 
     private sealed class FakeHttpSender(params Result<HttpResponseData>[] results) : IHttpSender

@@ -8,11 +8,34 @@ namespace ApiTUI.Adapters.Persistence;
 
 // Almacén provisional hasta que exista la persistencia JSON.
 public sealed class InMemoryApiStore : IApiEnvironmentReader, IApiCollectionReader, IApiFolderReader,
-    IApiEnvironmentWriter, IApiCollectionWriter, IApiFolderWriter
+    IApiEnvironmentWriter, IApiCollectionWriter, IApiFolderWriter, IApiWorkspaceReader, IApiRequestWriter
 {
     private readonly ConcurrentDictionary<ApiEnvironmentId, Entry<ApiEnvironment>> _environments = new();
     private readonly ConcurrentDictionary<ApiCollectionId, Entry<ApiCollection>> _collections = new();
     private readonly ConcurrentDictionary<ApiFolderId, Entry<ApiFolder>> _folders = new();
+    private readonly ConcurrentDictionary<ApiRequestId, ApiRequest> _requests = new();
+
+    public IReadOnlyList<ApiCollection> GetCollections() =>
+        _collections.Values.Select(entry => entry.Entity).OrderBy(entity => entity.Name.Value, StringComparer.Ordinal).ToArray();
+
+    public IReadOnlyList<ApiEnvironment> GetEnvironments() =>
+        _environments.Values.Select(entry => entry.Entity).OrderBy(entity => entity.Name.Value, StringComparer.Ordinal).ToArray();
+
+    public IReadOnlyList<ApiFolder> GetFolders(Identifier parentId) =>
+        _folders.Values.Select(entry => entry.Entity)
+            .Where(folder => Equals(folder.CollectionId, parentId) || Equals(folder.ParentFolderId, parentId))
+            .OrderBy(folder => folder.Name.Value, StringComparer.Ordinal).ToArray();
+
+    public IReadOnlyList<ApiRequest> GetRequests(Identifier parentId) =>
+        _requests.Values.Where(request => Equals(request.CollectionId, parentId) || Equals(request.FolderId, parentId))
+            .OrderBy(request => request.Name.Value, StringComparer.Ordinal).ToArray();
+
+    public Task SaveAsync(ApiRequest request, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        _requests[request.Id] = request;
+        return Task.CompletedTask;
+    }
 
     public void Add(ApiEnvironment entity)
     {

@@ -1,0 +1,21 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Se ejecuta en una consola externa (cmd.exe en Windows) porque la terminal integrada
+            // de VS Code no maneja bien una TUI.
+            "name": "ApiTUI (consola externa)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build ApiTUI",
+            "program": "${workspaceFolder}/ApiTUI/ApiTUI/bin/Debug/net11.0/ApiTUI.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/ApiTUI/ApiTUI",
+            "console": "externalTerminal",
+            "stopAtEntry": false
+        }
+    ]
+}

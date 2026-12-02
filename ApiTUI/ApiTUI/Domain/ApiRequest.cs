@@ -112,6 +112,28 @@ public sealed class ApiRequest : IEquatable<ApiRequest>
             body ?? new StringWithVars(null), collectionId, folderId, validatedVarsOut);
     }
 
+    internal Result<ApiRequest> WithEditorValues(RequestMethod method, StringWithVars url,
+        IReadOnlyList<HeaderValue> headers, StringWithVars body, IReadOnlyList<VarValue>? varsOut)
+    {
+        if (!Enum.IsDefined(method))
+        {
+            return new Error(ErrorsReasons.InvalidInput, DomainErrorCodes.ApiRequestMethodInvalid);
+        }
+
+        if (varsOut is not null && !ReferenceEquals(varsOut, VarsOut))
+        {
+            var validated = VarValueList.Create(varsOut);
+            if (validated is Error error)
+            {
+                return error;
+            }
+
+            varsOut = (IReadOnlyList<VarValue>)validated.Value;
+        }
+
+        return new ApiRequest(Id, Name, method, url, headers, body, CollectionId, FolderId, varsOut);
+    }
+
     // Entidad: la identidad la da el Id, no el resto de propiedades.
     public bool Equals(ApiRequest? other) => other is not null && Id == other.Id;
 

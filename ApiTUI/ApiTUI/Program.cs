@@ -18,7 +18,7 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Logging.ClearProviders();
 builder.ConfigureContainer(new DefaultServiceProviderFactory(
     new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true }));
-builder.Services.AddApiTui(builder.Configuration["Language"]);
+builder.Services.AddApiTui(builder.Configuration["Language"], bool.TryParse(builder.Configuration["Demo"], out var demo) && demo);
 
 using var host = builder.Build();
 var messages = host.Services.GetRequiredService<Messages>();
